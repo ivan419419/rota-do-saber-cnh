@@ -17,3 +17,5 @@ As 30 questões foram escritas para este protótipo a partir do manual do Drive,
 
 ## Validação
 JSON parseado; 30 IDs únicos; seis questões por módulo; quatro opções cada; gabaritos em índices válidos; referências no intervalo permitido. Ainda precisa de inspeção visual em dispositivos e revisão humana final.
+
+Prévia destinada a testes; não publicar em produção sem aprovação.
