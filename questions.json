@@ -324,16 +324,16 @@
   {
     "id": "M4-06",
     "module": 4,
-    "question": "Como o manual orienta agir diante de uma hemorragia externa visível, se a pessoa se sentir segura para ajudar?",
+    "question": "Por que o manual destaca a importância de um curso prático de primeiros socorros?",
     "options": [
-      "Fazer torniquete imediatamente",
-      "Comprimir diretamente o ferimento com gaze ou pano limpo",
-      "Lavar o ferimento com bebida",
-      "Movimentar a vítima para procurar outros ferimentos"
+      "Porque algumas habilidades de socorro só podem ser adquiridas em treinamentos práticos supervisionados",
+      "Porque o curso substitui completamente o sistema profissional de socorro",
+      "Porque qualquer pessoa treinada pode substituir equipes de emergência",
+      "Porque o curso permite movimentar toda vítima sem avaliação"
     ],
-    "answer": 1,
-    "explanation": "O manual indica a compressão direta com gaze ou pano limpo como medida simples, se a pessoa se sentir segura.",
-    "source": "Manual, p. 49"
+    "answer": 0,
+    "explanation": "O manual explica que habilidades como compressões torácicas e técnicas de atendimento exigem treinamento prático supervisionado.",
+    "source": "Manual, p. 51"
   },
   {
     "id": "M5-01",
