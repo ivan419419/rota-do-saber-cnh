@@ -4,7 +4,7 @@
 
 ## Implementação incluída
 
-O wrapper Android usa Capacitor 8.6.2 e empacota localmente os arquivos web da raiz do repositório. O projeto foi configurado para `compileSdkVersion 36` e `targetSdkVersion 36`, exigido pelo Google Play para novos apps móveis desde 31/08/2026; Capacitor 8.x dá suporte a API 36 e a versão mínima Android definida é API 24. O conteúdo principal roda sem conta, sem anúncios, sem analytics e sem serviço remoto.
+O wrapper Android usa Capacitor 8.6.2 e empacota localmente os arquivos web da raiz do repositório. O projeto foi configurado para `compileSdkVersion 36` e `targetSdkVersion 36`, exigido pelo Google Play para novos apps móveis desde 31/08/2026; Capacitor 8.x dá suporte a API 36 e a versão mínima Android definida é API 24. A versão inicial do app está em `versionName 1.0.0` e `versionCode 1`. O conteúdo principal roda sem conta, sem anúncios, sem analytics e sem serviço remoto.
 
 O `appId` técnico proposto é `com.ivan419419.rotadosabercnh`. É um candidato: confirmar antes de criar o app no Play Console, pois o nome de pacote não pode ser trocado/reutilizado depois do primeiro envio. A política de privacidade está em `../privacidade.html`; o rascunho da ficha e Data safety está em `store-listing.md`. Ícone, feature graphic, capturas e arte-fonte ficam em `assets/`.
 
