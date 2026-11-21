@@ -396,6 +396,9 @@ const initialization = (async () => {
     if (!response.ok) throw new Error('CONFIG_UNAVAILABLE');
     const config = await response.json();
     if (!config?.url || !config?.publishableKey) throw new Error('CONFIG_UNAVAILABLE');
+    // Esta branch de teste só pode acessar o projeto novo; falhar fechado evita
+    // enviar solicitações de autenticação ao projeto antigo por engano.
+    if (config.url !== 'https://dpnjwqivamycwkzivycw.supabase.co') throw new Error('WRONG_SUPABASE_PROJECT');
     supabase = createClient(config.url, config.publishableKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
