@@ -16,6 +16,11 @@ let accountMessage = '';
 let accountMessageKind = 'info';
 let busy = false;
 let sessionVersion = 0;
+let recoveryRequested = new URLSearchParams(window.location.search).get('password-recovery') === '1';
+const recoveryStorageKey = 'rota-password-recovery';
+let recoveryMode = recoveryRequested && sessionStorage.getItem(recoveryStorageKey) === '1';
+let recoveryPending = recoveryRequested;
+let authEventVersion = 0;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -31,6 +36,8 @@ function friendlyError(error, action = '') {
   if (message.includes('password should be at least') || message.includes('password is too short')) {
     return 'A senha precisa ter pelo menos 6 caracteres.';
   }
+  if (action === 'recovery') return 'Não foi possível enviar as instruções agora. Confira o e-mail e tente novamente.';
+  if (action === 'update-password') return 'Não foi possível atualizar a senha agora. Solicite um novo link e tente novamente.';
   if (action === 'signup') return 'Não foi possível criar a conta agora. Confira os dados e tente novamente.';
   if (action === 'signin') return 'Não foi possível entrar. Confira o e-mail e a senha.';
   return 'Não foi possível sincronizar agora. Sua sessão de estudo continua disponível neste aparelho.';
@@ -70,6 +77,35 @@ function render() {
     return;
   }
 
+  if (recoveryRequested) {
+    if (recoveryPending) {
+      account.innerHTML = '<section class="card" style="margin-bottom:14px;padding:16px 20px"><h2 style="margin:0 0 6px">Verificando link de recuperação</h2><p class="small muted" role="status">Aguarde enquanto validamos sua sessão…</p></section>';
+      return;
+    }
+    if (!recoveryMode || !currentUser) {
+      account.innerHTML = `<section class="card" style="margin-bottom:14px;padding:16px 20px"><h2 style="margin:0 0 6px">Link de recuperação indisponível</h2><p class="small" role="status">Este link expirou ou não é válido. Solicite um novo link para redefinir sua senha.</p><div class="actions"><button class="btn primary" type="button" data-action="cancel-recovery">Voltar para entrar</button></div></section>`;
+      account.querySelector('[data-action="cancel-recovery"]').addEventListener('click', cancelRecovery);
+      return;
+    }
+    account.innerHTML = `<section class="card" style="margin-bottom:14px;padding:16px 20px">
+      <h2 style="margin:0 0 6px">Criar nova senha</h2>
+      <p class="small muted" style="margin:0 0 10px">Defina uma nova senha para ${escapeHtml(currentUser.email || 'sua conta')}.</p>
+      <form id="password-recovery-form" novalidate>
+        <label for="new-password" class="small">Nova senha</label>
+        <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="6" required style="display:block;width:100%;margin:4px 0 10px;padding:10px;border:1px solid #d7e2eb;border-radius:8px;font:inherit">
+        <label for="confirm-password" class="small">Confirme a nova senha</label>
+        <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="6" required style="display:block;width:100%;margin:4px 0 10px;padding:10px;border:1px solid #d7e2eb;border-radius:8px;font:inherit">
+        <div class="actions"><button class="btn primary" type="submit" ${busy ? 'disabled' : ''}>Atualizar senha</button></div>
+      </form>
+      <p class="small" id="auth-feedback" role="status" style="margin:8px 0 0;color:${accountMessageKind === 'error' ? '#842018' : accountMessageKind === 'success' ? '#0b5429' : '#587087'}">${escapeHtml(accountMessage)}</p>
+    </section>`;
+    document.getElementById('password-recovery-form').addEventListener('submit', event => {
+      event.preventDefault();
+      void submitPasswordRecovery();
+    });
+    return;
+  }
+
   if (currentUser) {
     const email = escapeHtml(currentUser.email || 'conta conectada');
     account.innerHTML = `<section class="card" style="margin-bottom:14px;padding:16px 20px">
@@ -93,6 +129,7 @@ function render() {
         <div class="actions" style="margin-top:8px">
           <button class="btn primary" type="submit" data-action="signin" ${busy ? 'disabled' : ''}>Entrar</button>
           <button class="btn" type="button" data-action="signup" ${busy ? 'disabled' : ''}>Criar conta</button>
+          <button class="btn" type="button" data-action="recovery" ${busy ? 'disabled' : ''}>Esqueci a senha</button>
         </div>
       </form>
       <p class="small" id="auth-feedback" role="status" style="margin:8px 0 0;color:${accountMessageKind === 'error' ? '#842018' : accountMessageKind === 'success' ? '#0b5429' : '#587087'}">${escapeHtml(accountMessage)}</p>
@@ -106,7 +143,87 @@ function render() {
     void submitAuth('signin');
   });
   account.querySelectorAll('[data-action="signup"]').forEach(button => button.addEventListener('click', () => void submitAuth('signup')));
+  account.querySelectorAll('[data-action="recovery"]').forEach(button => button.addEventListener('click', () => void requestPasswordRecovery()));
   account.querySelectorAll('[data-action="signout"]').forEach(button => button.addEventListener('click', () => void signOut()));
+}
+
+function clearRecoveryRoute() {
+  sessionStorage.removeItem(recoveryStorageKey);
+  recoveryRequested = false;
+  recoveryMode = false;
+  recoveryPending = false;
+  const url = new URL(window.location.href);
+  url.searchParams.delete('password-recovery');
+  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+}
+
+function cancelRecovery() {
+  clearRecoveryRoute();
+  accountMessage = '';
+  accountMessageKind = 'info';
+  render();
+}
+
+async function requestPasswordRecovery() {
+  if (!supabase || busy) return;
+  const emailInput = document.getElementById('auth-email');
+  const email = emailInput?.value.trim();
+  if (!email || !emailInput.validity.valid) {
+    setMessage('Informe um endereço de e-mail válido.', 'error');
+    return;
+  }
+
+  busy = true;
+  account.querySelectorAll('button').forEach(button => { button.disabled = true; });
+  setMessage('Enviando instruções…');
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/?password-recovery=1`,
+    });
+    if (error) throw error;
+    accountMessage = 'Se esse endereço puder receber a recuperação, enviaremos instruções. Confira sua caixa de entrada e o spam.';
+    accountMessageKind = 'success';
+  } catch (error) {
+    setMessage(friendlyError(error, 'recovery'), 'error');
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+async function submitPasswordRecovery() {
+  if (!supabase || busy || !recoveryMode || !currentUser?.id) return;
+  const password = document.getElementById('new-password')?.value ?? '';
+  const confirmation = document.getElementById('confirm-password')?.value ?? '';
+  if (password.length < 6) {
+    setMessage('A senha precisa ter pelo menos 6 caracteres.', 'error');
+    return;
+  }
+  if (password !== confirmation) {
+    setMessage('As senhas não coincidem. Confira os dois campos.', 'error');
+    return;
+  }
+
+  busy = true;
+  account.querySelectorAll('button').forEach(button => { button.disabled = true; });
+  setMessage('Atualizando sua senha…');
+  try {
+    const { data, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!recoveryMode || !data.session?.user?.id || data.session.user.id !== currentUser.id) {
+      throw new Error('RECOVERY_SESSION_UNAVAILABLE');
+    }
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    clearRecoveryRoute();
+    accountMessage = 'Senha atualizada. Seu progresso salvo continua disponível nesta conta.';
+    accountMessageKind = 'success';
+  } catch (error) {
+    setMessage(friendlyError(error, 'update-password'), 'error');
+  } finally {
+    busy = false;
+    render();
+  }
 }
 
 async function ensurePlayer(user) {
@@ -282,12 +399,35 @@ const initialization = (async () => {
     supabase = createClient(config.url, config.publishableKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
-    supabase.auth.onAuthStateChange((_event, session) => {
-      setTimeout(() => { void handleSession(session); }, 0);
+    supabase.auth.onAuthStateChange((event, session) => {
+      const eventVersion = ++authEventVersion;
+      if (event === 'PASSWORD_RECOVERY') {
+        recoveryRequested = true;
+        recoveryMode = true;
+        recoveryPending = false;
+        sessionStorage.setItem(recoveryStorageKey, '1');
+      } else if (event === 'INITIAL_SESSION' && recoveryRequested) {
+        recoveryMode = Boolean(session?.user && sessionStorage.getItem(recoveryStorageKey) === '1');
+        recoveryPending = false;
+      } else if (event === 'SIGNED_OUT') {
+        sessionStorage.removeItem(recoveryStorageKey);
+        recoveryMode = false;
+        recoveryPending = false;
+      }
+      setTimeout(() => {
+        if (eventVersion === authEventVersion) void handleSession(session);
+      }, 0);
     });
+    const sessionVersionBeforeGet = authEventVersion;
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
-    await handleSession(data.session);
+    if (sessionVersionBeforeGet === authEventVersion) {
+      if (recoveryRequested) {
+        recoveryMode = Boolean(data.session?.user && sessionStorage.getItem(recoveryStorageKey) === '1');
+        recoveryPending = false;
+      }
+      await handleSession(data.session);
+    }
   } catch (error) {
     configError = 'O acesso à nuvem não está disponível neste momento.';
     render();
