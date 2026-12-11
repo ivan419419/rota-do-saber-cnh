@@ -1,0 +1,2 @@
+AAB do Rota do Saber CNH
+Este arquivo app-release.aab está sem assinatura. Antes do envio à Play Console, assine-o com o fluxo de assinatura escolhido. Nenhuma publicação foi feita.

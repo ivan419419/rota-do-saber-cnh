@@ -1,0 +1,422 @@
+[
+  {
+    "id": "M1-01",
+    "module": 1,
+    "question": "Antes de iniciar um percurso, qual dever do condutor é destacado no manual?",
+    "options": [
+      "Verificar apenas a aparência externa do veículo",
+      "Certificar-se de que há autonomia suficiente para o percurso",
+      "Confiar que os equipamentos funcionarão sem verificação",
+      "Dirigir sem avaliar as condições do veículo"
+    ],
+    "answer": 1,
+    "explanation": "O manual orienta conferir a autonomia suficiente para percorrer o trajeto desejado.",
+    "source": "Manual, p. 6"
+  },
+  {
+    "id": "M1-02",
+    "module": 1,
+    "question": "Segundo o manual, em regra, por qual lado deve ser feita a ultrapassagem?",
+    "options": [
+      "Pelo acostamento",
+      "Pela direita",
+      "Pela esquerda, nos trechos permitidos",
+      "Por qualquer lado, se houver espaço"
+    ],
+    "answer": 2,
+    "explanation": "A orientação é ultrapassar pela esquerda e somente nos trechos permitidos, salvo a exceção descrita no manual.",
+    "source": "Manual, p. 6"
+  },
+  {
+    "id": "M1-03",
+    "module": 1,
+    "question": "Se outro veículo já sinalizou que pretende ultrapassar, o que o condutor deve fazer?",
+    "options": [
+      "Acelerar para impedir a manobra",
+      "Dar preferência e aguardar sua vez",
+      "Deslocar-se para o acostamento",
+      "Buzinar continuamente"
+    ],
+    "answer": 1,
+    "explanation": "Quem está sendo ultrapassado deve dar preferência e aguardar sua vez.",
+    "source": "Manual, p. 6"
+  },
+  {
+    "id": "M1-04",
+    "module": 1,
+    "question": "Em uma via sem sinalização específica, qual veículo tem preferência nos demais casos descritos no manual?",
+    "options": [
+      "O que vem pela direita do condutor",
+      "O veículo maior",
+      "O que vem pela esquerda",
+      "O que estiver mais rápido"
+    ],
+    "answer": 0,
+    "explanation": "O manual indica a preferência de quem vem pela direita, nos demais casos sem sinalização específica.",
+    "source": "Manual, p. 8"
+  },
+  {
+    "id": "M1-05",
+    "module": 1,
+    "question": "Em condições normais, qual regra simples o manual sugere para manter distância segura do veículo à frente?",
+    "options": [
+      "Regra de um segundo",
+      "Regra dos dois segundos",
+      "Regra de cinco metros",
+      "Regra de uma faixa"
+    ],
+    "answer": 1,
+    "explanation": "Em condições normais de pista e clima, o manual apresenta a regra dos dois segundos.",
+    "source": "Manual, p. 10"
+  },
+  {
+    "id": "M1-06",
+    "module": 1,
+    "question": "Quando o veículo deve usar o pisca-alerta, conforme o manual?",
+    "options": [
+      "Durante toda a chuva fraca",
+      "Em imobilização ou emergência, com o veículo parado",
+      "Sempre que for ultrapassar",
+      "Ao estacionar em qualquer vaga"
+    ],
+    "answer": 1,
+    "explanation": "O manual orienta usar o pisca-alerta em imobilizações ou emergência, sempre com o veículo parado.",
+    "source": "Manual, p. 8"
+  },
+  {
+    "id": "M2-01",
+    "module": 2,
+    "question": "Como o manual define infração de trânsito?",
+    "options": [
+      "Qualquer falha mecânica do veículo",
+      "Desobediência a preceito da legislação de trânsito",
+      "Somente uma colisão com danos materiais",
+      "Apenas uma conduta que cause ferimentos"
+    ],
+    "answer": 1,
+    "explanation": "Infração é a desobediência a preceito da legislação de trânsito, conforme o manual.",
+    "source": "Manual, p. 15"
+  },
+  {
+    "id": "M2-02",
+    "module": 2,
+    "question": "Quais são as quatro classificações de gravidade das infrações citadas no manual?",
+    "options": [
+      "Simples, moderada, séria e crítica",
+      "Leve, média, grave e gravíssima",
+      "Pequena, comum, alta e máxima",
+      "Primária, secundária, terciária e final"
+    ],
+    "answer": 1,
+    "explanation": "O manual classifica as infrações como leves, médias, graves e gravíssimas.",
+    "source": "Manual, p. 15"
+  },
+  {
+    "id": "M2-03",
+    "module": 2,
+    "question": "Qual destas opções aparece no manual como penalidade?",
+    "options": [
+      "Advertência por escrito",
+      "Apreensão da carteira do passageiro",
+      "Suspensão do veículo por um mês",
+      "Obrigação de vender o veículo"
+    ],
+    "answer": 0,
+    "explanation": "Advertência por escrito está entre as penalidades listadas no manual.",
+    "source": "Manual, p. 16"
+  },
+  {
+    "id": "M2-04",
+    "module": 2,
+    "question": "Qual destas opções o manual apresenta como medida administrativa?",
+    "options": [
+      "Multa",
+      "Suspensão do direito de dirigir",
+      "Retenção do veículo",
+      "Curso de reciclagem"
+    ],
+    "answer": 2,
+    "explanation": "Retenção do veículo aparece na lista de medidas administrativas, não na lista de penalidades.",
+    "source": "Manual, p. 16"
+  },
+  {
+    "id": "M2-05",
+    "module": 2,
+    "question": "De acordo com a tabela do manual, quantos pontos correspondem a uma infração grave?",
+    "options": [
+      "3 pontos",
+      "4 pontos",
+      "5 pontos",
+      "7 pontos"
+    ],
+    "answer": 2,
+    "explanation": "A tabela apresentada no manual associa infração grave a 5 pontos.",
+    "source": "Manual, p. 17"
+  },
+  {
+    "id": "M2-06",
+    "module": 2,
+    "question": "A quem é encaminhada a notificação da autuação, segundo o procedimento descrito no manual?",
+    "options": [
+      "Ao endereço do proprietário do veículo",
+      "Ao endereço de qualquer passageiro",
+      "Somente ao agente que lavrou o auto",
+      "Ao fabricante do veículo"
+    ],
+    "answer": 0,
+    "explanation": "O manual informa que a notificação da autuação é encaminhada ao endereço do proprietário.",
+    "source": "Manual, p. 17"
+  },
+  {
+    "id": "M3-01",
+    "module": 3,
+    "question": "O que caracteriza a direção defensiva, segundo o manual?",
+    "options": [
+      "Conduzir sempre abaixo de 20 km/h",
+      "Reconhecer antecipadamente perigos e prever o que pode acontecer",
+      "Confiar que os demais usuários evitarão acidentes",
+      "Usar a buzina em todos os cruzamentos"
+    ],
+    "answer": 1,
+    "explanation": "Direção defensiva envolve reconhecer situações de perigo com antecedência e prever o que pode acontecer.",
+    "source": "Manual, p. 18"
+  },
+  {
+    "id": "M3-02",
+    "module": 3,
+    "question": "Por que a manutenção preventiva é importante?",
+    "options": [
+      "Para reduzir a necessidade de observar o trânsito",
+      "Para minimizar o risco de acidentes e manter o veículo seguro",
+      "Para permitir ignorar o manual do fabricante",
+      "Para substituir a verificação dos equipamentos"
+    ],
+    "answer": 1,
+    "explanation": "O manual diz que a manutenção preventiva ajuda a manter o veículo seguro e minimizar riscos de acidentes.",
+    "source": "Manual, p. 19"
+  },
+  {
+    "id": "M3-03",
+    "module": 3,
+    "question": "Qual é uma função importante dos sulcos dos pneus descrita no manual?",
+    "options": [
+      "Escoar a água e ajudar a manter aderência em piso molhado",
+      "Aumentar a velocidade máxima do veículo",
+      "Substituir o sistema de freios",
+      "Reduzir a necessidade de calibragem"
+    ],
+    "answer": 0,
+    "explanation": "Os sulcos permitem o escoamento da água e ajudam na aderência ao piso molhado.",
+    "source": "Manual, p. 20"
+  },
+  {
+    "id": "M3-04",
+    "module": 3,
+    "question": "O que pode ocorrer quando a suspensão e os amortecedores estão gastos?",
+    "options": [
+      "Aumentar a estabilidade em curvas",
+      "Perda de controle do veículo, especialmente em curvas e frenagens",
+      "Eliminar a necessidade de manutenção",
+      "Diminuir automaticamente a distância de frenagem"
+    ],
+    "answer": 1,
+    "explanation": "O manual alerta que peças gastas podem comprometer a estabilidade e levar à perda de controle.",
+    "source": "Manual, p. 22"
+  },
+  {
+    "id": "M3-05",
+    "module": 3,
+    "question": "Como o manual recomenda posicionar as mãos no volante?",
+    "options": [
+      "Com uma mão no volante e outra no celular",
+      "Com as duas mãos, como os ponteiros às 9h15",
+      "Com as mãos na parte inferior do volante",
+      "Com os braços esticados e travados"
+    ],
+    "answer": 1,
+    "explanation": "A posição indicada é segurar o volante com as duas mãos, na posição equivalente a 9h15.",
+    "source": "Manual, p. 23"
+  },
+  {
+    "id": "M3-06",
+    "module": 3,
+    "question": "Segundo o manual, qual fator pode diminuir a concentração e retardar os reflexos?",
+    "options": [
+      "Ajustar os retrovisores antes de sair",
+      "Usar telefone celular ao conduzir",
+      "Manter distância segura",
+      "Fazer manutenção preventiva"
+    ],
+    "answer": 1,
+    "explanation": "O manual cita o uso do telefone celular ao conduzir entre os fatores que reduzem a concentração.",
+    "source": "Manual, p. 25"
+  },
+  {
+    "id": "M4-01",
+    "module": 4,
+    "question": "O que são primeiros socorros segundo o manual?",
+    "options": [
+      "Atendimento hospitalar completo feito por qualquer pessoa",
+      "Providências iniciais e temporárias até a chegada de socorro profissional",
+      "A remoção obrigatória de toda vítima",
+      "Somente o transporte da vítima em veículo particular"
+    ],
+    "answer": 1,
+    "explanation": "São as primeiras providências no local, como atendimento inicial e temporário até chegar o socorro profissional.",
+    "source": "Manual, p. 40"
+  },
+  {
+    "id": "M4-02",
+    "module": 4,
+    "question": "Qual é a primeira atitude na sequência de ações de socorro apresentada no manual?",
+    "options": [
+      "Movimentar a vítima",
+      "Manter a calma",
+      "Dar água à vítima",
+      "Retirar o capacete"
+    ],
+    "answer": 1,
+    "explanation": "A sequência começa por manter a calma, seguida por garantir a segurança e pedir socorro.",
+    "source": "Manual, p. 41"
+  },
+  {
+    "id": "M4-03",
+    "module": 4,
+    "question": "Qual telefone o manual lista para o SAMU?",
+    "options": [
+      "190",
+      "191",
+      "192",
+      "193"
+    ],
+    "answer": 2,
+    "explanation": "Na tabela do manual, o telefone do SAMU é 192.",
+    "source": "Manual, p. 43"
+  },
+  {
+    "id": "M4-04",
+    "module": 4,
+    "question": "A que distância mínima da parte traseira do veículo o manual orienta colocar o triângulo?",
+    "options": [
+      "10 metros",
+      "20 metros",
+      "30 metros",
+      "50 metros"
+    ],
+    "answer": 2,
+    "explanation": "O manual orienta colocar o triângulo ou equipamento similar a pelo menos 30 metros da traseira.",
+    "source": "Manual, p. 45"
+  },
+  {
+    "id": "M4-05",
+    "module": 4,
+    "question": "Se não houver risco imediato, o que o manual recomenda fazer com uma vítima de acidente?",
+    "options": [
+      "Movimentá-la para um local mais confortável",
+      "Não movimentá-la e aguardar o socorro",
+      "Retirar o capacete para avaliar melhor",
+      "Dar água enquanto espera"
+    ],
+    "answer": 1,
+    "explanation": "Sem risco imediato, a recomendação é não movimentar a vítima e aguardar a equipe de socorro.",
+    "source": "Manual, p. 50"
+  },
+  {
+    "id": "M4-06",
+    "module": 4,
+    "question": "Por que o manual destaca a importância de um curso prático de primeiros socorros?",
+    "options": [
+      "Porque algumas habilidades de socorro só podem ser adquiridas em treinamentos práticos supervisionados",
+      "Porque o curso substitui completamente o sistema profissional de socorro",
+      "Porque qualquer pessoa treinada pode substituir equipes de emergência",
+      "Porque o curso permite movimentar toda vítima sem avaliação"
+    ],
+    "answer": 0,
+    "explanation": "O manual explica que habilidades como compressões torácicas e técnicas de atendimento exigem treinamento prático supervisionado.",
+    "source": "Manual, p. 51"
+  },
+  {
+    "id": "M5-01",
+    "module": 5,
+    "question": "Como o Anexo I define acostamento?",
+    "options": [
+      "Parte diferenciada da via para emergência e, na falta de local apropriado, circulação de pedestres e bicicletas",
+      "Faixa exclusiva para ultrapassagens",
+      "Área destinada apenas ao estacionamento permanente",
+      "Pista separada fisicamente para bicicletas"
+    ],
+    "answer": 0,
+    "explanation": "O Anexo I descreve o acostamento como parte diferenciada da via, com usos específicos em emergência e, quando necessário, por pedestres e bicicletas.",
+    "source": "Manual, p. 52"
+  },
+  {
+    "id": "M5-02",
+    "module": 5,
+    "question": "Qual é a definição de bicicleta no Anexo I?",
+    "options": [
+      "Veículo de propulsão humana, com duas rodas",
+      "Veículo automotor de duas rodas conduzido em posição montada",
+      "Veículo elétrico que se move sobre trilhos",
+      "Veículo de tração animal para carga"
+    ],
+    "answer": 0,
+    "explanation": "O Anexo I define bicicleta como veículo de propulsão humana dotado de duas rodas.",
+    "source": "Manual, p. 52"
+  },
+  {
+    "id": "M5-03",
+    "module": 5,
+    "question": "O que diferencia ciclovia de ciclofaixa nas definições do Anexo I?",
+    "options": [
+      "Ciclovia é pista separada fisicamente; ciclofaixa é parte da pista delimitada por sinalização",
+      "Ciclovia é para pedestres; ciclofaixa é para automóveis",
+      "Ambas são definidas como acostamentos",
+      "Ciclofaixa é sempre uma via rural não pavimentada"
+    ],
+    "answer": 0,
+    "explanation": "O Anexo I descreve ciclovia como pista própria separada fisicamente e ciclofaixa como parte da pista delimitada por sinalização.",
+    "source": "Manual, p. 53"
+  },
+  {
+    "id": "M5-04",
+    "module": 5,
+    "question": "Como o Anexo I define cruzamento?",
+    "options": [
+      "Interseção de duas vias em nível",
+      "Passagem subterrânea exclusiva para pedestres",
+      "Trecho de via rural sem pavimentação",
+      "Mudança de direção em ângulo"
+    ],
+    "answer": 0,
+    "explanation": "A definição do Anexo I para cruzamento é a interseção de duas vias em nível.",
+    "source": "Manual, p. 53"
+  },
+  {
+    "id": "M5-05",
+    "module": 5,
+    "question": "Qual é a diferença entre parada e estacionamento conforme o Anexo I?",
+    "options": [
+      "Parada é para embarque/desembarque pelo tempo necessário; estacionamento dura mais que esse tempo",
+      "Parada e estacionamento significam a mesma coisa",
+      "Estacionamento é apenas para carga e descarga",
+      "Parada significa imobilização por pane"
+    ],
+    "answer": 0,
+    "explanation": "O Anexo I define parada pelo embarque/desembarque no tempo estritamente necessário; estacionamento excede esse tempo.",
+    "source": "Manual, pp. 53 e 55"
+  },
+  {
+    "id": "M5-06",
+    "module": 5,
+    "question": "O que é uma passagem de nível segundo o Anexo I?",
+    "options": [
+      "Cruzamento em nível entre uma via e uma linha férrea ou trilho de bonde com pista própria",
+      "Cruzamento de duas vias em níveis diferentes",
+      "Trecho da via destinado à parada de emergência",
+      "Passagem exclusiva de pedestres"
+    ],
+    "answer": 0,
+    "explanation": "O Anexo I define passagem de nível como cruzamento em nível entre uma via e uma linha férrea ou trilho de bonde com pista própria.",
+    "source": "Manual, p. 55"
+  }
+]

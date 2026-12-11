@@ -1,0 +1,21 @@
+{
+  "name": "rota-do-saber-cnh-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wrapper Android Capacitor do Rota do Saber CNH",
+  "scripts": {
+    "build": "node scripts/copy-web.mjs",
+    "sync": "npm run build && cap sync android",
+    "android:add": "cap add android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}
