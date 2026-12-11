@@ -52,12 +52,12 @@ jobs:
 
       - name: Decode Keystore
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
-          chmod 600 release.keystore
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.keystore
+          chmod 600 android/release.keystore
 
       - name: Create Keystore Properties
         run: |
-          cat > keystore.properties <<EOF
+          cat > android/keystore.properties <<EOF
           storeFile=release.keystore
           storePassword=$ANDROID_KEYSTORE_PASSWORD
           keyAlias=$ANDROID_KEY_ALIAS
