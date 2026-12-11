@@ -65,7 +65,7 @@ jobs:
           EOF
 
       - name: Build and Sign Android AAB
-        run: cd android && ./gradlew bundleRelease && find android/app/build -name "*.aab"
+        run: cd android && ./gradlew bundleRelease && find . -name "*.aab"
 
       - name: Upload AAB
         uses: actions/upload-artifact@v4
