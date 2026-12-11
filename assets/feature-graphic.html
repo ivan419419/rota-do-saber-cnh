@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota do Saber CNH — feature graphic</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b2742; }
+  #graphic {
+    position: relative; width: 1024px; height: 500px; overflow: hidden;
+    display: grid; grid-template-columns: 610px 414px; align-items: center;
+    color: #f2f7fb;
+    background: radial-gradient(circle at 88% 46%, #1769aa 0, #12558e 20%, transparent 43%), linear-gradient(116deg, #0b2742 0%, #10385b 100%);
+  }
+  #graphic::before { content: ""; position: absolute; width: 410px; height: 410px; border-radius: 50%; border: 1px solid #b8d9f233; right: -145px; top: -220px; }
+  #graphic::after { content: ""; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 1px solid #b8d9f222; right: -180px; bottom: -340px; }
+  .copy { position: relative; z-index: 1; padding: 0 0 0 68px; }
+  .kicker { color: #9ed1f2; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; font-weight: 800; margin-bottom: 17px; }
+  h1 { margin: 0; font-size: 54px; line-height: 1.02; letter-spacing: -1.8px; font-weight: 850; }
+  h1 span { color: #f0b429; }
+  .tagline { color: #d1e6f5; font-size: 22px; margin: 18px 0 28px; }
+  .features { display: flex; gap: 10px; }
+  .feature { border: 1px solid #9ecbed55; background: #ffffff12; border-radius: 12px; padding: 10px 13px; color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .art { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+  .disc { width: 285px; height: 285px; border-radius: 50%; background: #f2f7fb; border: 8px solid #ffffff55; display: grid; place-items: center; box-shadow: 0 20px 60px #061a2c66; }
+  .disc svg { width: 222px; height: 222px; }
+  .route { position: absolute; right: 12px; bottom: 50px; width: 70px; height: 70px; border-radius: 20px; background: #f0b429; color: #0b2742; display: grid; place-items: center; font-size: 31px; font-weight: 900; transform: rotate(8deg); }
+</style>
+</head>
+<body>
+  <main id="graphic" aria-label="Rota do Saber CNH: cinco módulos, trinta questões, simulado e revisão">
+    <section class="copy">
+      <div class="kicker">Prática para a prova teórica</div>
+      <h1>Rota do Saber<br><span>CNH</span></h1>
+      <p class="tagline">Aprenda no caminho, um passo de cada vez.</p>
+      <div class="features">
+        <div class="feature">5 módulos</div>
+        <div class="feature">30 questões</div>
+        <div class="feature">Simulado e revisão</div>
+      </div>
+    </section>
+    <section class="art" aria-hidden="true">
+      <div class="disc">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="256" cy="256" r="188" fill="none" stroke="#1769aa" stroke-width="12"/>
+          <path d="M256 80 290 224 434 256 290 288 256 432 222 288 78 256 222 224Z" fill="#1769aa"/>
+          <path d="M256 80 290 224 256 256 222 224Z" fill="#f0b429"/>
+          <path d="M434 256 290 288 256 256 290 224Z" fill="#0b2742"/>
+          <circle cx="256" cy="256" r="28" fill="#f2f7fb" stroke="#0b2742" stroke-width="12"/>
+          <circle cx="256" cy="256" r="9" fill="#1769aa"/>
+        </svg>
+      </div>
+      <div class="route">↗</div>
+    </section>
+  </main>
+</body>
+</html>
