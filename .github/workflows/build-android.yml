@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-- name: Build web assets
+      - name: Build web assets
         run: |
           mkdir -p play-store/dist
           cp site/index.html play-store/dist/index.html
