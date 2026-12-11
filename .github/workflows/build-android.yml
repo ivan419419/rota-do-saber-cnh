@@ -65,7 +65,7 @@ jobs:
           EOF
 
       - name: Build and Sign Android AAB
-        run: bash android/gradlew bundleRelease
+        run: android/gradlew bundleRelease
 
       - name: Upload AAB
         uses: actions/upload-artifact@v4
