@@ -21,7 +21,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build web
         run: npm run build
@@ -36,11 +36,25 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
-      - name: Build Android AAB
+      - name: Decode Keystore
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
+          chmod 600 release.keystore
+
+      - name: Create Keystore Properties
+        run: |
+          cat > keystore.properties <<EOF
+          storeFile=release.keystore
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+
+      - name: Build and Sign Android AAB
         run: ./gradlew bundleRelease
 
       - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-aab
+          name: rota-do-saber-cnh-release.aab
           path: play-store/android/app/build/outputs/bundle/release/app-release.aab
