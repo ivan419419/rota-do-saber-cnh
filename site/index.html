@@ -15,4 +15,29 @@ function answer(i){if(state.answers[state.index]!==undefined)return;state.answer
 function nextQ(){if(state.index<state.items.length-1){state.index++;renderQ()}else result()}
 function result(){let correct=state.answers.filter((a,i)=>a===state.items[i].answer).length,total=state.items.length,pct=Math.round(correct/total*100),passed=correct>=Math.ceil(total*.7);let reviews=state.items.map((q,i)=>({q,i,selected:state.answers[i]})).filter(x=>x.selected!==x.q.answer);app.innerHTML=`<section class="card"><h1>${state.mode==='exam'?'Resultado da prova':'Fim do módulo!'}</h1><div class="score">${correct}/${total}</div><p>${pct}% de acertos${state.mode==='exam'?` — <b>${passed?'Aprovado!':'Ainda não. Continue estudando!'}</b>`:''}</p>${state.mode==='exam'?`<p>Critério deste treino: 70% ou mais (21 acertos de 30).</p>`:''}<h2>Revisão ${reviews.length?'dos erros':'— tudo certo!'}</h2>${reviews.length?reviews.map(({q,i,selected})=>`<article class="review"><b>${i+1}. ${esc(q.question)}</b><p class="feedback err" style="margin:8px 0">✗ Sua resposta: ${esc(q.options[selected]??'Sem resposta')}</p><p class="feedback ok" style="margin:8px 0">✓ Correta: ${esc(q.options[q.answer])}</p><p>${esc(q.explanation)} <span class="small muted">(${esc(q.source)})</span></p></article>`).join(''):'<p>Você acertou todas as questões desta sessão.</p>'}<div class="actions"><button class="btn primary" onclick="home()">Voltar ao início</button><button class="btn" onclick="${state.mode==='exam'?'startExam()':`startModule(${state.module})`}">Tentar novamente</button></div></section>`; if(state.mode==='study') window.dispatchEvent(new CustomEvent('rota:module-completed',{detail:{module:state.module,correct,total}}));}
 home();
-</script><script type="module" src="/auth.js"></script></body></html>
+</script>
+<script>
+// Initialize localStorage progress on startup
+const storedProgress = localStorage.getItem('rota_progress');
+let progress = storedProgress ? JSON.parse(storedProgress) : [];
+
+// Save progress when module completes (study mode only)
+window.addEventListener('rota:module-completed', (event) => {
+  if (event.detail.mode !== 'study') return;
+  const { module, correct, total } = event.detail;
+  const existingIndex = progress.findIndex(p => p.module === module);
+  if (existingIndex >= 0) {
+    progress[existingIndex] = { module, correct, total, date: new Date().toISOString() };
+  } else {
+    progress.push({ module, correct, total, date: new Date().toISOString() });
+  }
+  localStorage.setItem('rota_progress', JSON.stringify(progress));
+}
+
+// Show local study status in account area
+const accountDiv = document.getElementById('account');
+if (accountDiv) {
+  const totalModules = progress.length;
+  accountDiv.innerHTML = `<p class="small muted">Progresso salvo no aparelho: ${totalModules} módulo(s) concluídos.</p>`;
+}
+</script></body></html>

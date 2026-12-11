@@ -165,7 +165,10 @@ function cancelRecovery() {
 }
 
 async function requestPasswordRecovery() {
-  if (!supabase || busy) return;
+  if (!supabase || busy) {
+    setMessage('Recuperação de senha não disponível no modo offline.', 'error');
+    return;
+  }
   const emailInput = document.getElementById('auth-email');
   const email = emailInput?.value.trim();
   if (!email || !emailInput.validity.valid) {
@@ -192,7 +195,10 @@ async function requestPasswordRecovery() {
 }
 
 async function submitPasswordRecovery() {
-  if (!supabase || busy || !recoveryMode || !currentUser?.id) return;
+  if (!supabase || busy || !recoveryMode || !currentUser?.id) {
+    setMessage('Atualização de senha não disponível no modo offline.', 'error');
+    return;
+  }
   const password = document.getElementById('new-password')?.value ?? '';
   const confirmation = document.getElementById('confirm-password')?.value ?? '';
   if (password.length < 6) {
@@ -227,23 +233,7 @@ async function submitPasswordRecovery() {
 }
 
 async function ensurePlayer(user) {
-  if (!user?.id || !user.email) throw new Error('E-mail da conta indisponível.');
-  const { data, error } = await supabase
-    .from('jogadores')
-    .select('id')
-    .eq('id', user.id)
-    .maybeSingle();
-  if (error) throw error;
-  if (data) return;
-
-  const compactId = user.id.replace(/-/g, '').slice(0, 12);
-  const { error: insertError } = await supabase.from('jogadores').insert({
-    id: user.id,
-    nome: 'Estudante do Rota do Saber',
-    email: user.email,
-    apelido: `rota-${compactId}`,
-  });
-  if (insertError && insertError.code !== '23505') throw insertError;
+  // Offline mode: no database, player data stored locally
 }
 
 async function loadProgress(user = currentUser) {
@@ -251,13 +241,12 @@ async function loadProgress(user = currentUser) {
     progressRows = [];
     return;
   }
-  const { data, error } = await supabase
-    .from('progresso_transito')
-    .select('modulo,acertos,erros,percentual,data')
-    .eq('jogador_id', user.id)
-    .order('modulo', { ascending: true });
-  if (error) throw error;
-  progressRows = data || [];
+  const stored = localStorage.getItem('rota_progress');
+  if (stored) {
+    progressRows = JSON.parse(stored);
+  } else {
+    progressRows = [];
+  }
 }
 
 async function handleSession(session) {
@@ -300,30 +289,26 @@ function setCloudSaveStatus(message, error = false) {
 }
 
 async function saveModuleResult(result) {
-  await initialization;
   const user = currentUser;
-  if (!supabase) return { saved: false, reason: 'unavailable' };
   if (!user?.id) return { saved: false, reason: 'signed-out' };
-  try {
-    await ensurePlayer(user);
-    const { error } = await supabase.from('progresso_transito').upsert({
-      jogador_id: user.id,
-      modulo: Number(result.module),
-      acertos: Number(result.correct),
-      erros: Math.max(0, Number(result.total) - Number(result.correct)),
-      data: new Date().toISOString(),
-    }, { onConflict: 'jogador_id,modulo' });
-    if (error) throw error;
-    await loadProgress(user);
-    render();
-    return { saved: true };
-  } catch (error) {
-    return { saved: false, reason: 'error', message: friendlyError(error) };
+  let progress = localStorage.getItem('rota_progress');
+  progress = progress ? JSON.parse(progress) : [];
+  const existingIndex = progress.findIndex(p => p.module === Number(result.module));
+  if (existingIndex >= 0) {
+    progress[existingIndex] = { module: Number(result.module), correct: Number(result.correct), total: Number(result.total), date: new Date().toISOString() };
+  } else {
+    progress.push({ module: Number(result.module), correct: Number(result.correct), total: Number(result.total), date: new Date().toISOString() });
   }
+  localStorage.setItem('rota_progress', JSON.stringify(progress));
+  render();
+  return { saved: true };
 }
 
 async function submitAuth(action) {
-  if (!supabase || busy) return;
+  if (!supabase || busy) {
+    setMessage('Autenticação na nuvem não disponível.', 'error');
+    return;
+  }
   const email = document.getElementById('auth-email')?.value.trim();
   const password = document.getElementById('auth-password')?.value;
   if (!email || !password) {
@@ -372,7 +357,12 @@ async function submitAuth(action) {
 }
 
 async function signOut() {
-  if (!supabase || busy) return;
+  if (!supabase || busy) {
+    accountMessage = 'Autenticação na nuvem não disponível.';
+    accountMessageKind = 'error';
+    render();
+    return;
+  }
   busy = true;
   try {
     const { error } = await supabase.auth.signOut();
@@ -388,55 +378,8 @@ async function signOut() {
   }
 }
 
-const initialization = (async () => {
-  if (account) account.innerHTML = '<section class="card" style="margin-bottom:14px;padding:16px 20px"><p class="small muted" style="margin:0">Carregando acesso à nuvem…</p></section>';
-  try {
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.119.2');
-    const configEndpoint = window.__ROTA_NATIVE_APP__ === true ? '/supabase-config.json' : '/api/supabase-config';
-    const response = await fetch(configEndpoint, { cache: 'no-store' });
-    if (!response.ok) throw new Error('CONFIG_UNAVAILABLE');
-    const config = await response.json();
-    if (!config?.url || !config?.publishableKey) throw new Error('CONFIG_UNAVAILABLE');
-    // Esta branch de teste só pode acessar o projeto novo; falhar fechado evita
-    // enviar solicitações de autenticação ao projeto antigo por engano.
-    if (config.url !== 'https://dpnjwqivamycwkzivycw.supabase.co') throw new Error('WRONG_SUPABASE_PROJECT');
-    supabase = createClient(config.url, config.publishableKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-    });
-    supabase.auth.onAuthStateChange((event, session) => {
-      const eventVersion = ++authEventVersion;
-      if (event === 'PASSWORD_RECOVERY') {
-        recoveryRequested = true;
-        recoveryMode = true;
-        recoveryPending = false;
-        sessionStorage.setItem(recoveryStorageKey, '1');
-      } else if (event === 'INITIAL_SESSION' && recoveryRequested) {
-        recoveryMode = Boolean(session?.user && sessionStorage.getItem(recoveryStorageKey) === '1');
-        recoveryPending = false;
-      } else if (event === 'SIGNED_OUT') {
-        sessionStorage.removeItem(recoveryStorageKey);
-        recoveryMode = false;
-        recoveryPending = false;
-      }
-      setTimeout(() => {
-        if (eventVersion === authEventVersion) void handleSession(session);
-      }, 0);
-    });
-    const sessionVersionBeforeGet = authEventVersion;
-    const { data, error } = await supabase.auth.getSession();
-    if (error) throw error;
-    if (sessionVersionBeforeGet === authEventVersion) {
-      if (recoveryRequested) {
-        recoveryMode = Boolean(data.session?.user && sessionStorage.getItem(recoveryStorageKey) === '1');
-        recoveryPending = false;
-      }
-      await handleSession(data.session);
-    }
-  } catch (error) {
-    configError = 'O acesso à nuvem não está disponível neste momento.';
-    render();
-  }
-})();
+configError = 'O acesso à nuvem não está disponível neste momento.';
+render();
 
 window.RotaProgress = { saveModuleResult };
 window.addEventListener('rota:module-completed', async event => {
