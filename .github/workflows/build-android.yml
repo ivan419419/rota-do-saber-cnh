@@ -14,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify gradlew exists
+        run: ls -la android/grad.gradle 2>/dev/null || echo "gradlew not found"; ls -la android/ 2>/dev/null || echo "android dir not found"
+
       - name: Set up Node 22
         uses: actions/setup-node@v4
         with:
