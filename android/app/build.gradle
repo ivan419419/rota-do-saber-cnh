@@ -6,6 +6,17 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+def releaseKeystoreFile = null
+if (keystorePropertiesFile.exists() && keystoreProperties['storeFile']) {
+    def candidate = file(keystoreProperties['storeFile'])
+    if (!candidate.exists()) {
+        candidate = rootProject.file(keystoreProperties['storeFile'])
+    }
+    if (candidate.exists()) {
+        releaseKeystoreFile = candidate
+    }
+}
+
 android {
     namespace = "com.ivan419419.rotadosabercnh"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -24,17 +35,19 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(keystoreProperties['storeFile'] ?: '')
-            storePassword keystoreProperties['storePassword'] ?: ''
-            keyAlias keystoreProperties['keyAlias'] ?: ''
-            keyPassword keystoreProperties['keyPassword'] ?: ''
+            if (releaseKeystoreFile != null) {
+                storeFile releaseKeystoreFile
+                storePassword keystoreProperties['storePassword'] ?: ''
+                keyAlias keystoreProperties['keyAlias'] ?: ''
+                keyPassword keystoreProperties['keyPassword'] ?: ''
+            }
         }
     }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            signingConfig releaseKeystoreFile != null ? signingConfigs.release : signingConfigs.debug
         }
     }
 }
