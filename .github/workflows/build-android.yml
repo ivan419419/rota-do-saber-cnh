@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web assets
+- name: Build web assets
         run: |
           mkdir -p dist
           cp site/index.html dist/index.html
@@ -49,28 +49,11 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
-      - name: Decode Keystore
-        run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.keystore
-          chmod 600 android/release.keystore
-
-      - name: Create Keystore Properties
-        run: |
-          cat > android/keystore.properties <<EOF
-          storeFile=release.keystore
-          storePassword=$ANDROID_KEYSTORE_PASSWORD
-          keyAlias=$ANDROID_KEY_ALIAS
-          keyPassword=$ANDROID_KEY_PASSWORD
-          EOF
-
-      - name: Aceitar licenças
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Build and Sign Android AAB
+      - name: Build Android AAB (sem assinatura)
         run: cd android && ./gradlew bundleRelease && find . -name "*.aab"
 
-      - name: Upload AAB
+      - name: Upload AAB (sem assinatura)
         uses: actions/upload-artifact@v4
         with:
-          name: rota-do-saber-cnh-release.aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          name: rota-do-saber-cnh-unsigned-aab
+          path: android/app/build/outputs/bundle/release/*.aab
