@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build web assets
+- name: Build web assets
         run: |
           mkdir -p play-store/dist
           cp site/index.html play-store/dist/index.html
@@ -32,16 +32,7 @@ jobs:
           cp site/privacidade.html play-store/dist/privacidade.html
           cp site/manifest.json play-store/dist/manifest.json
           cp -R site/icons play-store/dist/icons
-          NEXT_PUBLIC_SUPABASE_URL=https://dpnjwqivamycwkzivycw.supabase.co \
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_IJwdFoNO8WjOjmmMNxuQBw_A0FI36UN \
-          node -e "
-            const { writeFile } = require('node:fs/promises');
-            const config = {
-              url: process.env.NEXT_PUBLIC_SUPABASE_URL,
-              publishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-            };
-            await writeFile('play-store/dist/supabase-config.json', JSON.stringify(config, null, 2) + '\\n', 'utf8');
-          "
+          echo '{"url":"https://dpnjwqivamycwkzivycw.supabase.co","publishableKey":"sb_publishable_IJwdFoNO8WjOjmmMNxuQBw_A0FI36UN"}' > play-store/dist/supabase-config.json
 
       - name: Set up Java 21 Temurin
         uses: actions/setup-java@v4
