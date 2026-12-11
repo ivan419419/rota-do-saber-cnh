@@ -4,7 +4,19 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { getSupabaseConfig } = require('../../shared/supabase-config.cjs');
+let getSupabaseConfig;
+try {
+  getSupabaseConfig = require(resolve('../../shared/supabase-config.cjs')).getSupabaseConfig;
+} catch {
+  getSupabaseConfig = (env = {}) => {
+    const url = String(env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    const publishableKey = String(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '').trim();
+    if (!url || !publishableKey) return null;
+    if (url !== 'https://dpnjwqivamycwkzivycw.supabase.co') throw new Error('WRONG_SUPABASE_PROJECT');
+    if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(publishableKey)) throw new Error('PUBLIC_SUPABASE_KEY_REQUIRED');
+    return { url, publishableKey };
+  };
+}
 const scriptDir = fileURLToPath(new URL('.', import.meta.url));
 const projectRoot = resolve(scriptDir, '../..');
 const siteDir = resolve(projectRoot, 'site');
