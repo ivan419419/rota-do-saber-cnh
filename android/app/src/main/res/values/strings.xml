@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rota do Saber CNH</string>
+    <string name="title_activity_main">Rota do Saber CNH</string>
+    <string name="package_name">com.ivan419419.rotadosabercnh</string>
+    <string name="custom_url_scheme">com.ivan419419.rotadosabercnh</string>
+</resources>
