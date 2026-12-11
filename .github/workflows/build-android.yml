@@ -35,7 +35,6 @@ jobs:
           cp site/privacidade.html dist/privacidade.html
           cp site/manifest.json dist/manifest.json
           cp -R site/icons dist/icons
-          echo '{"url":"https://dpnjwqivamycwkzivycw.supabase.co","publishableKey":"sb_publishable_IJwdFoNO8WjOjmmMNxuQBw_A0FI36UN"}' > dist/supabase-config.json
 
       - name: Set up Java 21 Temurin
         uses: actions/setup-java@v4
