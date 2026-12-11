@@ -63,6 +63,9 @@ jobs:
           keyPassword=$ANDROID_KEY_PASSWORD
           EOF
 
+      - name: Aceitar licenças
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
       - name: Build and Sign Android AAB
         run: cd android && ./gradlew bundleRelease && find . -name "*.aab"
 
