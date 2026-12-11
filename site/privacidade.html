@@ -1,66 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b2742">
-  <meta name="description" content="Política de privacidade do aplicativo Rota do Saber CNH.">
-  <title>Política de privacidade — Rota do Saber CNH</title>
-  <style>
-    :root { --navy:#0b2742; --blue:#1769aa; --pale:#f2f7fb; --ink:#14283c; --muted:#587087; --line:#d7e2eb; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--pale); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    header { background:var(--navy); color:white; padding:18px max(20px,calc((100% - 760px)/2)); }
-    header a { color:white; text-decoration:none; }
-    main { max-width:760px; margin:28px auto; padding:26px; background:white; border:1px solid var(--line); border-radius:18px; }
-    h1,h2 { color:var(--navy); line-height:1.25; }
-    h1 { margin:0 0 8px; font-size:clamp(1.7rem,5vw,2.2rem); }
-    h2 { margin:24px 0 8px; font-size:1.2rem; }
-    p,li { color:var(--muted); }
-    a { color:var(--blue); text-underline-offset:2px; }
-    .updated { font-size:.9rem; }
-    footer { max-width:760px; margin:0 auto 28px; padding:0 16px; color:var(--muted); font-size:.9rem; }
-    @media(max-width:520px) { main { margin:16px 12px; padding:20px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade - Rota do Saber CNH</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; line-height: 1.6; color: #1f2937; }
+  h1, h2 { color: #111827; }
+  a { color: #1d4ed8; }
+</style>
 </head>
 <body>
-  <header><a href="/">← Voltar ao Rota do Saber CNH</a></header>
-  <main>
-    <h1>Política de privacidade</h1>
-    <p class="updated"><strong>Rota do Saber CNH · Atualizada em 21 de novembro de 2026</strong></p>
-    <p>Esta política explica como o aplicativo Rota do Saber CNH trata informações. O app é uma ferramenta independente de estudo e não é um serviço oficial de emissão de habilitação.</p>
+<h1>Política de Privacidade — Rota do Saber CNH</h1>
+<p><b>Última atualização:</b> 11 de dezembro de 2026</p>
+<p><b>Responsável:</b> Ivan Moreira</p>
+<p><b>Contato:</b> ivanmoreira1001@gmail.com</p>
 
-    <h2>Dados tratados</h2>
-    <p>Você pode estudar sem cadastro. Como visitante, as respostas são processadas apenas na memória durante a sessão e não são salvas no dispositivo nem enviadas a servidores.</p>
-    <p>Se você criar uma conta ou entrar, o Supabase Auth processa seu e-mail e senha para autenticação; o Rota do Saber CNH não grava sua senha na tabela do jogo. Para associar o progresso à conta, o sistema armazena também o identificador da conta, o e-mail e um apelido técnico gerado automaticamente no perfil de jogador. O app não pede seu nome real nem um apelido público.</p>
-    <p>Quando uma pessoa conectada conclui um módulo, o app associa à conta o número do módulo, a quantidade de acertos e erros e a data do resultado. A porcentagem é calculada no banco. O app guarda apenas o resultado mais recente de cada módulo: não envia respostas individuais, sessões incompletas nem resultados do modo prova. Por isso, a sincronização mostra os últimos resultados concluídos, mas não retoma uma questão interrompida.</p>
+<h2>1. O que o app faz</h2>
+<p>O Rota do Saber CNH é um aplicativo de estudo para a prova teórica da CNH, com questões de estudo baseadas na legislação de trânsito brasileira. O app é independente e não possui vínculo oficial com DETRAN, SENATRAN ou CONTRAN.</p>
+<p>Fontes oficiais consultadas: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm">Código de Trânsito Brasileiro - Planalto.gov.br</a> e <a href="https://www.gov.br">Ministério dos Transportes / SENATRAN - gov.br/transportes</a>.</p>
 
-    <h2>Finalidade e armazenamento</h2>
-    <p>Os dados de conta e os resultados são usados para autenticar você e sincronizar o progresso entre sessões e dispositivos. A autenticação é fornecida pelo <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>; os dados do projeto são hospedados na região US West (Oregon), nos Estados Unidos. A sessão de autenticação pode permanecer armazenada no navegador para manter você conectado até sair ou a sessão expirar.</p>
-    <p>As políticas de acesso do banco restringem a leitura e alteração do progresso à conta autenticada correspondente. O app não contém publicidade, perfilamento ou ferramentas de análise de uso. O provedor de hospedagem também pode processar dados técnicos da requisição, como endereço IP, navegador e horário, para entregar e proteger o site.</p>
+<h2>2. Dados que coletamos</h2>
+<p><b>Nenhum.</b> O app não exige cadastro, login, nome, e-mail ou qualquer dado pessoal para ser usado. Não enviamos dados pessoais para servidores externos.</p>
 
-    <h2>Links externos</h2>
-    <p>O app contém um link que você pode escolher abrir para o TikTok. Se tocar nele, esse serviço poderá tratar informações conforme suas próprias práticas e políticas. O Rota do Saber CNH não recebe suas respostas nem o histórico de navegação do TikTok.</p>
+<h2>3. Progresso de estudo</h2>
+<p>Seu progresso, respostas, pontuação e favoritos ficam salvos apenas no seu próprio aparelho, no armazenamento local do app (localStorage). Esses dados não são enviados para a nuvem e não são acessíveis pelo desenvolvedor.</p>
 
-    <h2>Permissões, armazenamento e exclusão</h2>
-    <p>O app não solicita permissões sensíveis do dispositivo. Para solicitar acesso, correção ou exclusão da conta e dos dados associados, escreva para <a href="mailto:ivanmoreira1001@gmail.com">ivanmoreira1001@gmail.com</a>. Sair da conta encerra a sessão neste aparelho, mas não apaga automaticamente a conta nem os resultados já salvos.</p>
+<h2>4. Analytics, anúncios e terceiros</h2>
+<p>Não usamos ferramentas de analytics, rastreamento, publicidade ou SDKs de terceiros que coletem dados.</p>
 
-    <h2>Privacidade de crianças</h2>
-    <p>O Rota do Saber CNH é destinado a pessoas que estudam para a habilitação e não foi desenvolvido nem direcionado especificamente a crianças menores de 13 anos.</p>
+<h2>5. Compartilhamento</h2>
+<p>Não compartilhamos e não vendemos dados pessoais, pois não coletamos dados pessoais.</p>
 
-    <h2>Exoneração de responsabilidade governamental</h2>
-    <p>O Rota do Saber CNH é uma ferramenta educacional independente, sem vínculo, afiliação ou representação do DETRAN, SENATRAN, CONTRAN ou qualquer órgão governamental. Para consulta de leis e regulamentações oficiais, acesse:</p>
-    <ul>
-      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm" target="_blank" rel="noopener noreferrer">Código de Trânsito Brasileiro (Lei nº 9.503/1997)</a></li>
-      <li><a href="https://www.gov.br/transportes/pt-br/assuntos/transito" target="_blank" rel="noopener noreferrer">Ministério dos Transportes / SENATRAN</a></li>
-    </ul>
+<h2>6. Exclusão dos dados</h2>
+<p>Como não há conta na nuvem, você pode apagar todo o seu progresso a qualquer momento limpando os dados do aplicativo em Configurações do celular &gt; Apps &gt; Rota do Saber CNH &gt; Armazenamento &gt; Limpar dados, ou desinstalando o app.</p>
 
-    <h2>Responsável e contato</h2>
-    <p>Responsável: Ivan Moreira de Araújo. Para dúvidas ou solicitações sobre privacidade, escreva para <a href="mailto:ivanmoreira1001@gmail.com">ivanmoreira1001@gmail.com</a>.</p>
+<h2>7. Segurança</h2>
+<p>Como os dados ficam apenas no aparelho, não há transmissão de dados pessoais para servidores. Recomendamos manter o aparelho com bloqueio de tela atualizado.</p>
 
-    <h2>Atualizações desta política</h2>
-    <p>Esta página será atualizada se o funcionamento do app ou o tratamento de informações mudar. Consulte a data no início da página.</p>
-  </main>
-  <footer>Rota do Saber CNH — estudo e prática com transparência.</footer>
+<h2>8. Crianças</h2>
+<p>O app é destinado a pessoas que estão se preparando para a prova da CNH, em geral maiores de 18 anos. Como não coletamos dados, não há coleta de dados de menores.</p>
+
+<h2>9. Alterações</h2>
+<p>Se esta política mudar, a versão atualizada ficará disponível neste mesmo link e dentro do app. A data no início indica a última atualização.</p>
+
+<h2>10. Contato</h2>
+<p>Para dúvidas sobre privacidade, escreva para ivanmoreira1001@gmail.com.</p>
 </body>
 </html>
