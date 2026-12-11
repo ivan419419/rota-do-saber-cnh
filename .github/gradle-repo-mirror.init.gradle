@@ -1,0 +1,17 @@
+// Injeta um mirror do Maven Central em TODOS os projetos, incluindo os
+// buildscript de subprojetos (ex.: :capacitor-android), que declaram seus
+// próprios repositories e ignoram o allprojects do build.gradle raiz.
+// Isso evita erros HTTP 429 (Too Many Requests) do repo.maven.apache.org no CI.
+
+def mavenCentralMirror = "https://maven-central.storage-download.googleapis.com/maven2/"
+
+allprojects {
+    buildscript {
+        repositories {
+            maven { url mavenCentralMirror }
+        }
+    }
+    repositories {
+        maven { url mavenCentralMirror }
+    }
+}

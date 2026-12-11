@@ -50,7 +50,7 @@ jobs:
         run: npx cap sync android
 
       - name: Build Android AAB (sem assinatura)
-        run: cd android && ./gradlew bundleRelease && find . -name "*.aab"
+        run: cd android && ./gradlew bundleRelease --init-script ../.github/gradle-repo-mirror.init.gradle && find . -name "*.aab"
 
       - name: Upload AAB (sem assinatura)
         uses: actions/upload-artifact@v4
