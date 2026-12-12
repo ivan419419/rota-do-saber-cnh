@@ -3,3 +3,6 @@ play-store/node_modules/
 .env*
 *.keystore
 *.jks
+android/keystore.properties
+play-store/android/keystore.properties
+cli-tools.zip

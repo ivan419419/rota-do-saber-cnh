@@ -12,7 +12,9 @@
 | E-mail público de suporte | ivanmoreira1001@gmail.com (reutilizado como na preparação do BOOMEX; revisar antes da publicação) |
 | ID de pacote | `com.ivan419419.rotadosabercnh` (candidato; confirmar antes do primeiro envio, pois o nome é permanente no Play Console) |
 | Público sugerido | Adultos (18+), por ser preparação para CNH; confirmar ao preencher a declaração de público-alvo |
-| Política de privacidade | https://rota-do-saber-cnh.vercel.app/privacidade.html |
+| Política de privacidade | https://ivan419419.github.io/rota-do-saber-cnh/privacidade.html |
+| Versão do pacote | 1.0.2 (versionCode 3) |
+| AAB para upload | artifact `rota-do-saber-cnh-signed-aab` do workflow "Build Android AAB" |
 
 ## Descrição curta (69/80 caracteres)
 

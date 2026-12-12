@@ -10,12 +10,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
 
     steps:
       - uses: actions/checkout@v4
-
-      - name: List android directory
-        run: ls -la android/
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -28,9 +27,9 @@ jobs:
 
       - name: Build web assets
         run: |
+          rm -rf dist
           mkdir -p dist
           cp site/index.html dist/index.html
-          cp site/auth.js dist/auth.js
           cp site/questions.json dist/questions.json
           cp site/privacidade.html dist/privacidade.html
           cp site/manifest.json dist/manifest.json
@@ -43,17 +42,47 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Restore release keystore
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/release.keystore
+          {
+            echo "storeFile=release.keystore"
+            echo "storePassword=${ANDROID_KEYSTORE_PASSWORD}"
+            echo "keyAlias=${ANDROID_KEY_ALIAS}"
+            echo "keyPassword=${ANDROID_KEY_PASSWORD}"
+          } > android/keystore.properties
+          echo "Keystore de release restaurado."
+
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
       - name: Sync Android
         run: npx cap sync android
 
-      - name: Build Android AAB (sem assinatura)
-        run: cd android && ./gradlew bundleRelease --init-script ../.github/gradle-repo-mirror.init.gradle && find . -name "*.aab"
+      - name: Build Android AAB
+        run: |
+          cd android
+          ./gradlew bundleRelease --init-script ../.github/gradle-repo-mirror.init.gradle
+          find . -name "*.aab"
 
-      - name: Upload AAB (sem assinatura)
+      - name: Verify AAB signature
+        run: |
+          set -euo pipefail
+          AAB="$(find android/app/build/outputs/bundle/release -name '*.aab' | head -n1)"
+          test -n "$AAB"
+          jarsigner -verify "$AAB"
+          keytool -printcert -jarfile "$AAB" | sed -n '1,6p'
+          keytool -printcert -jarfile "$AAB" | grep -q "Rota do Saber CNH"
+
+      - name: Upload signed AAB
         uses: actions/upload-artifact@v4
         with:
-          name: rota-do-saber-cnh-unsigned-aab
+          name: rota-do-saber-cnh-signed-aab
           path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
